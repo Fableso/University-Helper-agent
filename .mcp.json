@@ -12,7 +12,7 @@
             "type": "stdio",
             "command": "node",
             "args": [
-                "C:/Users/aleks/qwen-vision-mcp/dist/index.js"
+                "{{mcpRoot}}/qwen-local-vision/index.js"
             ],
             "tools": [
                 "*"
