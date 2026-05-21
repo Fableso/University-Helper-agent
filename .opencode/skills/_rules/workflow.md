@@ -1,0 +1,5 @@
+- Before executing each step, shortly inform user what are you going to do
+- Step 0 (Initialization) and the final summary step are ALLOWED to run directly in the main agent. The agent may choose to run them as subagents for heavy operations, but it is not required.
+- ALL intermediate steps (every step between Step 0 and the final summary step) MUST be run as subagents using the currently selected agent. NEVER run these steps in the main agent unless explicitly asked by the user OR a subagent fails and cannot be retried.
+- Step 0 MUST NOT perform any work beyond what is explicitly listed under Step 0. Do NOT read files for analysis, do NOT fetch any data, and do NOT begin any work that belongs to a subsequent step — even if that work seems related to initialization.
+- ALWAYS run `/compact` after each step successfully executed

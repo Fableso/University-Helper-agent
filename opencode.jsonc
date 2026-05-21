@@ -1,0 +1,63 @@
+{
+    "$schema": "https://opencode.ai/config.json",
+    "provider": {
+        "ollama": {
+            "npm": "@ai-sdk/openai-compatible",
+            "name": "Ollama",
+            "options": {
+                "baseURL": "https://ollama.talos-aw.home.oydev.me/v1"
+            },
+            "models": {
+                "qwen3.6:27b-q4_K_M": {
+                    "name": "Qwen 3.6 27b",
+                    "modalities": {
+                        "input": [
+                            "text",
+                            "image"
+                        ],
+                        "output": [
+                            "text"
+                        ]
+                    }
+                }
+            }
+        }
+    },
+    "model": "ollama/qwen3.6:27b-q4_K_M",
+    "mcp": {
+        "pdf-oxide": {
+            "type": "local",
+            "command": [
+                "pdf-oxide-mcp"
+            ],
+            "enabled": true,
+            "timeout": 30000
+        },
+        "qwen-local-vision": {
+            "type": "local",
+            "enabled": true,
+            "command": [
+                "node",
+                "C:/Users/aleks/qwen-vision-mcp/dist/index.js"
+            ],
+            "environment": {
+                "VISION_MCP_OLLAMA_URL": "https://ollama.talos-aw.home.oydev.me",
+                "VISION_MCP_MODEL": "qwen3.6:27b-q4_K_M",
+                "VISION_MCP_ALLOWED_ROOTS": "*",
+                "VISION_MCP_MAX_IMAGE_MB": "20",
+                "VISION_MCP_TIMEOUT_MS": "120000"
+            }
+        }
+    },
+    "permission": {
+        "*": "ask",
+        "read": "allow",
+        "grep": "allow",
+        "glob": "allow",
+        "skill": "allow",
+        "webfetch": "ask",
+        "websearch": "ask",
+        "bash": "ask",
+        "edit": "ask"
+    }
+}

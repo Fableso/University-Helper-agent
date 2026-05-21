@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>{Практична робота/Лабораторна робота} №{{practice_number}}</title>
+
+    <style>
+        @page {
+            size: A4;
+            margin: 20mm 15mm 20mm 15mm;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 16pt;
+            line-height: 1.35;
+            color: #000;
+            background: #fff;
+        }
+
+        .report {
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            font-weight: bold;
+            font-size: 18pt;
+            margin-bottom: 18px;
+        }
+
+        .topic {
+            margin-bottom: 12px;
+            font-size: 16pt;
+        }
+
+        .topic-label {
+            font-weight: bold;
+        }
+
+        .goal {
+            margin-bottom: 34px;
+            font-size: 16pt;
+        }
+
+        .goal-label {
+            font-weight: bold;
+        }
+
+        .section-title {
+            text-align: center;
+            font-weight: bold;
+            font-size: 16pt;
+            margin: 28px 0 18px;
+        }
+
+        .evidence-list {
+            counter-reset: evidence-counter;
+            margin: 0;
+            padding: 0;
+        }
+
+        .evidence-item {
+            counter-increment: evidence-counter;
+            margin-bottom: 22px;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        .evidence-description {
+            margin-bottom: 8px;
+            font-size: 16pt;
+        }
+
+        .evidence-description::before {
+            content: counter(evidence-counter) ". ";
+        }
+
+        .screenshot {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            margin: 0 auto;
+            border: none;
+        }
+
+        .screenshot-frame {
+            width: 100%;
+            margin-top: 6px;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        .caption {
+            font-size: 13pt;
+            text-align: center;
+            margin-top: 6px;
+            color: #222;
+        }
+
+        .page-break {
+            page-break-before: always;
+            break-before: page;
+        }
+
+        .optional {
+            /* The AI agent may remove optional blocks if they are not needed. */
+        }
+    </style>
+</head>
+
+<body>
+    <main class="report">
+
+        <!-- Static centered bold header -->
+        <header class="header">
+            Практична робота №{{practice_number}}
+        </header>
+
+        <!-- Static topic label with dynamic topic -->
+        <div class="topic">
+            <span class="topic-label">Тема:</span>
+            {{practice_topic}}
+        </div>
+
+        <!-- Optional: keep only if required by the teacher/task -->
+        <div class="goal optional">
+            <span class="goal-label">Мета:</span>
+            {{practice_goal}}
+        </div>
+
+        <section>
+            <div class="section-title">Хід роботи</div>
+
+            <div class="evidence-list">
+
+                <!-- Evidence block template -->
+                <article class="evidence-item">
+                    <div class="evidence-description">
+                        {{screenshot_1_description}}
+                    </div>
+
+                    <div class="screenshot-frame">
+                        <img class="screenshot" src="{{screenshot_1_path}}" alt="{{screenshot_1_alt_text}}" />
+                    </div>
+                </article>
+
+                <article class="evidence-item">
+                    <div class="evidence-description">
+                        {{screenshot_2_description}}
+                    </div>
+
+                    <div class="screenshot-frame">
+                        <img class="screenshot" src="{{screenshot_2_path}}" alt="{{screenshot_2_alt_text}}" />
+                    </div>
+                </article>
+
+                <article class="evidence-item">
+                    <div class="evidence-description">
+                        {{screenshot_3_description}}
+                    </div>
+
+                    <div class="screenshot-frame">
+                        <img class="screenshot" src="{{screenshot_3_path}}" alt="{{screenshot_3_alt_text}}" />
+                    </div>
+                </article>
+
+                <!-- 
+          The AI agent should repeat this article block for every screenshot.
+
+          Recommended data structure:
+
+          screenshots = [
+            {
+              "description": "Створено таблиці бази даних відповідно до завдання.",
+              "path": "images/step-1.png",
+              "alt": "Скріншот створення таблиць у SQL"
+            },
+            {
+              "description": "Таблиці заповнено тестовими даними для подальшого аналізу.",
+              "path": "images/step-2.png",
+              "alt": "Скріншот заповнення таблиць тестовими даними"
+            }
+          ]
+        -->
+
+            </div>
+        </section>
+
+    </main>
+</body>
+
+</html>

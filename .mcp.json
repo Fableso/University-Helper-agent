@@ -1,0 +1,52 @@
+{
+    "mcpServers": {
+        "pdf-oxide": {
+            "type": "stdio",
+            "command": "pdf-oxide-mcp",
+            "args": [],
+            "tools": [
+                "*"
+            ]
+        },
+        "qwen-local-vision": {
+            "type": "stdio",
+            "command": "node",
+            "args": [
+                "C:/Users/aleks/qwen-vision-mcp/dist/index.js"
+            ],
+            "tools": [
+                "*"
+            ],
+            "env": {
+                "VISION_MCP_OLLAMA_URL": "https://ollama.talos-aw.home.oydev.me",
+                "VISION_MCP_MODEL": "qwen3.5:27b",
+                "VISION_MCP_ALLOWED_ROOTS": "*",
+                "VISION_MCP_MAX_IMAGE_MB": "20",
+                "VISION_MCP_TIMEOUT_MS": "120000"
+            }
+        },
+        "playwright": {
+            "type": "local",
+            "command": "npx",
+            "args": [
+                "@playwright/mcp@latest"
+            ],
+            "env": {},
+            "tools": [
+                "*"
+            ]
+        },
+        "windows-mcp": {
+            "type": "local",
+            "command": "uvx",
+            "args": [
+                "windows-mcp",
+                "serve"
+            ],
+            "env": {},
+            "tools": [
+                "*"
+            ]
+        }
+    }
+}
